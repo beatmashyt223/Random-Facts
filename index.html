@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Random Facts About Everything</title>
+<meta name="description" content="36 strange, true facts about space, animals, food, chess and more.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17130f;--bg:#ffc933}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 18px/1.5 "Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:#fff}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1160px;margin:auto;padding:0 clamp(20px,5vw,56px)}
+#hero{background:var(--bg);transition:background .35s}
+#hero .wrap{min-height:100svh;display:flex;flex-direction:column;padding-top:24px;padding-bottom:32px}
+.top{display:flex;justify-content:space-between;gap:16px;font-weight:600}
+.top a{color:inherit;text-underline-offset:4px}
+.fact{flex:1;display:flex;flex-direction:column;justify-content:center;padding:40px 0}
+.topic{font-weight:600;font-size:22px;margin-bottom:12px}
+h1{font-weight:800;font-size:clamp(38px,7.2vw,92px);line-height:1;letter-spacing:-.035em;max-width:14ch;text-wrap:balance;min-height:3em}
+.more{font-size:22px;line-height:1.4;max-width:44ch;margin-top:24px;min-height:2.8em}
+.go{background:var(--ink);color:#fff;font-weight:600;font-size:22px;padding:16px 28px;border-radius:14px;align-self:flex-start;transition:transform .12s}
+.go:hover{transform:translateY(-2px)}.go:active{transform:translateY(1px)}
+.picks{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:28px}
+.picks button{padding:10px 0;font-weight:600;opacity:.72;border-bottom:3px solid transparent}
+.picks button:hover{opacity:1}.picks [aria-pressed=true]{opacity:1;border-color:var(--ink)}
+.in{animation:in .3s ease-out}@keyframes in{from{opacity:0;transform:translateY(14px)}}
+h2{font-weight:800;font-size:clamp(34px,5vw,60px);line-height:1.02;letter-spacing:-.03em}
+#quiz{background:var(--ink);color:#fff;padding:88px 0}
+#quiz .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:40px 64px}
+#quiz :focus-visible{outline-color:#fff}
+#score{margin-top:16px;font-size:22px}
+#q{font-size:clamp(24px,3vw,34px);line-height:1.2;font-weight:600;min-height:3.6em}
+.ans{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.ans button{font-weight:600;font-size:22px;padding:14px 28px;border-radius:14px;color:var(--ink)}
+#t{background:#7fe0a3}#f{background:#ff9d8a}#n{background:#fff}
+#r{min-height:4.5em;margin-top:20px;font-size:18px}
+#all{padding:88px 0}
+.grp{display:grid;grid-template-columns:220px 1fr;gap:16px 40px;margin-top:56px}
+.grp h3{font-size:22px;font-weight:800}.grp h3 span{display:inline-block;padding:4px 14px;border-radius:10px}
+.grp ul{list-style:none;padding:0;display:grid;gap:22px}
+.grp b{display:block;font-size:22px;line-height:1.25;font-weight:600}
+.grp p{color:#5b534b;max-width:60ch}
+footer{padding:0 0 56px;color:#5b534b}
+[hidden]{display:none!important}
+@media(max-width:760px){#quiz .wrap,.grp{grid-template-columns:1fr}#quiz,#all{padding:64px 0}.more{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<header id="hero"><div class="wrap">
+ <div class="top"><span>Random Facts About Everything</span><a href="#all">See them all</a></div>
+ <div class="fact" aria-live="polite"><div id="card"><p class="topic" id="topic"></p><h1 id="h"></h1><p class="more" id="m"></p></div></div>
+ <button class="go" id="go">Give me another</button>
+ <div class="picks" id="picks" role="group" aria-label="Pick a topic"></div>
+</div></header>
+<main>
+<section id="quiz"><div class="wrap">
+ <div><h2>True or&nbsp;false?</h2><p id="score"></p></div>
+ <div><p id="q"></p><div class="ans"><button id="t">True</button><button id="f">False</button><button id="n" hidden>Next</button></div><p id="r" aria-live="polite"></p></div>
+</div></section>
+<section id="all"><div class="wrap"><h2>Every fact on the site</h2><div id="list"></div></div></section>
+</main>
+<footer><div class="wrap">Made with Viktor, December 2026.</div></footer>
+<script>
+const D={
+Space:["#a9b8ff",
+["A day on Venus is longer than its year","It spins once every 243 Earth days, but circles the Sun in just 225."],
+["The Sun is 99.8% of the solar system","By mass, every planet, moon and asteroid squeezes into the other 0.2%."],
+["Saturn would float in water","If you could find a big enough bathtub. It's less dense than water."],
+["Sunlight is 8 minutes old","It takes about 8 minutes 20 seconds to get here. You see the Sun as it was."]],
+Animals:["#ff9d8a",
+["Octopuses have three hearts","And blue blood. Two hearts feed the gills, one feeds everything else."],
+["Wombats poop cubes","Stiff and stretchy parts of the gut shape it into blocks."],
+["A group of flamingos is a flamboyance","They're pink because of what they eat. Chicks hatch gray."],
+["Sharks are older than trees","Sharks may go back 450 million years. Trees showed up tens of millions of years later."]],
+History:["#ffc933",
+["Cleopatra lived closer to the Moon landing than to the building of the Great Pyramid","The pyramid was already about 2,500 years old. The Moon landing came about 2,000 years after her."],
+["Oxford is older than the Aztec capital","People were teaching at Oxford by 1096. Tenochtitlan was founded in 1325."],
+["The shortest war took about 38 minutes","Britain against Zanzibar, 27 August 1896. Some counts say 45."],
+["The Eiffel Tower was meant to be temporary","It went up for the 1889 World's Fair with a permit for just 20 years."]],
+Food:["#7fe0a3",
+["Bananas are berries. Strawberries aren't.","To a botanist, a berry grows from a single ovary in one flower."],
+["Honey can last for thousands of years","Sealed pots from ancient Egyptian tombs were still good."],
+["Carrots used to be purple","Early farmed carrots were purple or yellow. Orange took over later."],
+["Peanuts aren't nuts","They're legumes, like beans and peas, and they grow underground."]],
+"Your body":["#ffb3d9",
+["You're about half bacteria","Roughly 38 trillion bacteria to 30 trillion human cells. They're just much smaller."],
+["Babies have more bones than you","About 300 at birth. Many fuse together, leaving 206 in most adults."],
+["Your smallest bone is in your ear","The stapes is about 3 millimeters long and helps you hear."],
+["You're taller in the morning","By 1 to 2 centimeters. Your spine squashes a little during the day."]],
+Earth:["#8fdcea",
+["The biggest desert is Antarctica","Deserts are about how little rain or snow falls, not heat."],
+["France has more time zones than Russia","12 against 11, thanks to French islands and territories around the world."],
+["Lightning is hotter than the Sun's surface","About five times hotter: it heats air to around 30,000 °C."],
+["Mauna Kea is taller than Everest","The Hawaiian volcano is about 10,200 meters from base to top. Most of it is underwater."]],
+Chess:["#c9d98a",
+["There are more chess games than atoms in the universe","About 10¹²⁰ possible games. The universe we can see has around 10⁸⁰ atoms."],
+["Checkmate can happen in two moves","It's called fool's mate, and only Black can do it that fast."],
+["One game lasted 269 moves","Nikolić against Arsović, Belgrade, 1989. After 20 hours, it was a draw."],
+["The queen used to be weak","She moved one square diagonally until the late 1400s."]],
+Computers:["#d0b8ff",
+["A famous computer bug was a real moth","In 1947, Harvard engineers taped it into their logbook."],
+["You can still visit the first website","CERN keeps a 1992 copy at info.cern.ch. It explains what the web is."],
+["The first webcam watched a coffee pot","Cambridge researchers were tired of walking over to find it empty."],
+["Apollo's computer had about 4 KB of memory","That's its working memory. One phone photo is hundreds of times bigger."]],
+Words:["#ffb866",
+["The dot on an i has a name","It's called a tittle."],
+["Goodbye means “God be with ye”","People squashed the words together until it stuck."],
+["The # sign is an octothorpe","Also a hash, a pound sign and a number sign."],
+["The quick brown fox uses every letter","“The quick brown fox jumps over the lazy dog” has all 26."]]};
+const Q=[["Strawberries are true berries.",0,"Bananas are. Strawberries aren't."],["Lightning is hotter than the surface of the Sun.",1,"About five times hotter."],["The Sahara is the biggest desert on Earth.",0,"It's the biggest hot one. Antarctica is bigger."],["Sharks were around before trees.",1,"By tens of millions of years."],["Adults have more bones than babies.",0,"Babies have about 300. Adults have 206."],["White can checkmate in two moves.",0,"Only Black can. White needs at least three."],["A group of flamingos is called a flamboyance.",1,"And it suits them."],["A year on Venus is longer than its day.",0,"One spin takes 243 Earth days. A year is 225."]];
+const $=i=>document.getElementById(i),A=[];
+for(const k in D)D[k].slice(1).forEach(f=>A.push({k,c:D[k][0],h:f[0],m:f[1]}));
+let pick="Everything",bag=[],last;
+function next(){
+ if(!bag.length){bag=A.filter(a=>pick=="Everything"||a.k==pick);for(let i=bag.length-1;i;i--){const j=Math.random()*(i+1)|0;[bag[i],bag[j]]=[bag[j],bag[i]]}
+  if(bag.at(-1)==last)bag.unshift(bag.pop())}
+ last=bag.pop();$("topic").textContent=last.k;$("h").textContent=last.h;$("m").textContent=last.m;
+ $("h").style.cssText=last.h.length>50?"font-size:clamp(32px,5.2vw,68px);max-width:20ch":"";
+ document.documentElement.style.setProperty("--bg",last.c);
+ $("card").classList.remove("in");void $("card").offsetWidth;$("card").classList.add("in")}
+$("go").onclick=next;
+["Everything",...Object.keys(D)].forEach(k=>{const b=document.createElement("button");b.textContent=k;b.setAttribute("aria-pressed",k==pick);
+ b.onclick=()=>{pick=k;bag=[];[...$("picks").children].forEach(x=>x.setAttribute("aria-pressed",x==b));next()};$("picks").append(b)});
+for(const k in D){const g=document.createElement("div");g.className="grp";g.innerHTML=`<h3><span style="background:${D[k][0]}">${k}</span></h3><ul>${D[k].slice(1).map(f=>`<li><b>${f[0]}</b><p>${f[1]}</p></li>`).join("")}</ul>`;$("list").append(g)}
+let i=0,s=0;
+function show(){$("q").textContent=Q[i][0];$("r").textContent="";$("t").hidden=$("f").hidden=false;$("n").hidden=true;$("score").textContent=`Question ${i+1} of ${Q.length}. You have ${s} right.`}
+function ans(v){const ok=v==Q[i][1];s+=ok;$("r").textContent=(ok?"Yes! ":"Caleb is an idiot. ")+Q[i][2];$("t").hidden=$("f").hidden=true;$("n").hidden=false;
+ const end=i==Q.length-1;$("n").textContent=end?"Play again":"Next";$("score").textContent=end?`You got ${s} out of ${Q.length}.`:`Question ${i+1} of ${Q.length}. You have ${s} right.`;$("n").focus({preventScroll:true})}
+$("t").onclick=()=>ans(1);$("f").onclick=()=>ans(0);
+$("n").onclick=()=>{i++;if(i==Q.length)i=s=0;show();$("t").focus({preventScroll:true})};
+next();show();
+</script></body></html>
